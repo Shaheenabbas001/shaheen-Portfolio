@@ -1099,12 +1099,453 @@
     .form-group select { padding: 0.7rem 0.9rem; font-size: 0.85rem; }
     .about-text { margin-top: 1.5rem; }
   }
+
+    /* Bootstrap 5 polish layer */
+    :root {
+      --bs-primary: #00f5ff;
+      --bs-body-bg: #050810;
+      --bs-body-color: #e2e8f0;
+    }
+
+    nav {
+      min-height: 72px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+    }
+
+    .nav-links a:not(.nav-cta) {
+      padding: 0.55rem 0.15rem;
+    }
+
+    .nav-cta {
+      box-shadow: 0 0 0 rgba(0,245,255,0);
+    }
+
+    .nav-cta:hover {
+      box-shadow: 0 8px 24px rgba(0,245,255,0.22);
+    }
+
+    .hero-content,
+    .hero-stats,
+    .about-grid,
+    .skills-grid,
+    .projects-grid,
+    .timeline,
+    .contact-grid {
+      max-width: 1180px;
+    }
+
+    .hero-content {
+      padding: 2.25rem;
+      border: 1px solid rgba(0,245,255,0.1);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(5,8,16,0.72), rgba(10,15,30,0.3));
+      box-shadow: 0 25px 80px rgba(0,0,0,0.22);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-btns .btn-primary,
+    .hero-btns .btn-outline,
+    .about-text .btn-primary,
+    .form-submit {
+      min-height: 48px;
+      border-radius: 8px;
+    }
+
+    .stat-card,
+    .skill-category,
+    .project-card,
+    .timeline-card,
+    .contact-form {
+      box-shadow: 0 12px 35px rgba(0,0,0,0.16);
+    }
+
+    .stat-card {
+      border-radius: 12px;
+      background: rgba(10,15,30,0.72);
+    }
+
+    .skill-category,
+    .project-card,
+    .timeline-card,
+    .contact-form {
+      border-color: rgba(0,245,255,0.18);
+    }
+
+    .project-card,
+    .skill-category,
+    .contact-link,
+    .btn-primary,
+    .btn-outline,
+    .modal-link-btn {
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .section-title {
+      letter-spacing: -0.02em;
+    }
+
+    @media (max-width: 600px) {
+      .hero-content {
+        padding: 1.5rem;
+        border-radius: 18px;
+      }
+    }
+
+    /* TECHNOLOGY SHOWCASE */
+    #about-skills {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about-skills::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(0,245,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,255,0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+
+    .skills-showcase {
+      position: relative;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .skills-showcase-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .skills-showcase-heading h3 {
+      color: var(--white);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin: 0.4rem 0 0;
+    }
+
+    .skills-showcase-heading p {
+      max-width: 310px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin: 0;
+      text-align: right;
+    }
+
+    .skills-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .skill-tile {
+      min-height: 108px;
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(5,8,16,0.62);
+      border: 1px solid rgba(0,245,255,0.13);
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .skill-tile::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--tile-accent, var(--neon));
+      opacity: 0.7;
+    }
+
+    .skill-tile:nth-child(3n + 2) { --tile-accent: #bf00ff; }
+    .skill-tile:nth-child(3n + 3) { --tile-accent: #39ff14; }
+
+    .skill-tile:hover {
+      transform: translateY(-5px);
+      border-color: var(--tile-accent, var(--neon));
+      background: rgba(15,22,41,0.88);
+      box-shadow: 0 12px 28px rgba(0,245,255,0.1);
+    }
+
+    .skill-tile-index {
+      color: var(--tile-accent, var(--neon));
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+    }
+
+    .skill-tile-name {
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .skills-showcase-action {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .skills-showcase-action .btn-primary {
+      justify-content: center;
+      gap: 0.7rem;
+    }
+
+    @media (max-width: 600px) {
+      .skills-showcase-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .skills-showcase-heading p {
+        text-align: left;
+      }
+
+      .skills-showcase-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* PROJECTS REFRESH */
+    #projects {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #projects .section-title {
+      max-width: 1180px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #projects .section-label {
+      max-width: 1180px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #projects .projects-grid {
+      margin: 0 auto;
+    }
+
+    .project-card {
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(15,22,41,0.9), rgba(5,8,16,0.88));
+      box-shadow: 0 18px 45px rgba(0,0,0,0.2);
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--neon), transparent 75%);
+      opacity: 0.45;
+    }
+
+    .project-card.featured::after {
+      background: linear-gradient(90deg, var(--neon), var(--neon2), transparent 85%);
+      opacity: 0.9;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 55px rgba(0,245,255,0.14);
+    }
+
+    .project-card.featured {
+      background: linear-gradient(145deg, rgba(0,245,255,0.1), rgba(15,22,41,0.92) 42%, rgba(10,15,30,0.94));
+    }
+
+    .project-header {
+      min-height: 112px;
+      padding: 1.5rem 1.6rem 1.15rem;
+      background: linear-gradient(180deg, rgba(0,245,255,0.04), transparent);
+    }
+
+    .project-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(0,245,255,0.18);
+      border-radius: 12px;
+      background: rgba(5,8,16,0.45);
+      font-size: 2rem;
+    }
+
+    .project-links {
+      padding-top: 0.2rem;
+    }
+
+    .project-link {
+      border-radius: 50%;
+      background: rgba(5,8,16,0.35);
+    }
+
+    .project-body {
+      padding: 1.55rem 1.6rem 1.7rem;
+    }
+
+    .project-title {
+      font-size: 1.12rem;
+      line-height: 1.45;
+      min-height: 3.2rem;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      line-height: 1.75;
+    }
+
+    .tech-badge {
+      border-radius: 999px;
+      padding: 0.34rem 0.68rem;
+      background: rgba(191,0,255,0.1);
+    }
+
+    .project-footer {
+      min-height: 60px;
+      padding: 1rem 1.6rem;
+      background: rgba(0,0,0,0.12);
+    }
+
+    .project-status {
+      color: var(--neon3);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      .project-header {
+        min-height: 96px;
+      }
+
+      .project-body,
+      .project-footer {
+        padding-left: 1.1rem;
+        padding-right: 1.1rem;
+      }
+    }
+
+    /* HEADER AND FOOTER FINISHING */
+    nav {
+      background: rgba(5,8,16,0.9);
+      border-bottom-color: rgba(0,245,255,0.22);
+    }
+
+    .nav-logo {
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    footer {
+      padding: 3rem 5%;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      align-items: start;
+      gap: 2rem;
+      background: linear-gradient(180deg, var(--bg), #03050b);
+    }
+
+    .footer-brand {
+      color: var(--white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .footer-brand span { color: var(--neon); }
+
+    .footer-tagline {
+      max-width: 280px;
+      margin-top: 0.65rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .footer-heading {
+      margin-bottom: 0.8rem;
+      color: var(--neon);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .footer-links a,
+    .footer-contact a {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-decoration: none;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .footer-links a:hover,
+    .footer-contact a:hover {
+      color: var(--neon);
+      transform: translateX(3px);
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(0,245,255,0.12);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+    }
+
+    @media (max-width: 768px) {
+      footer {
+        grid-template-columns: 1fr 1fr;
+        padding: 2.5rem 4%;
+        text-align: left;
+      }
+
+      .footer-brand,
+      .footer-bottom { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 480px) {
+      footer { grid-template-columns: 1fr; }
+      .footer-brand,
+      .footer-bottom { grid-column: auto; }
+    }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
+<nav class="navbar navbar-dark">
   <a href="#" class="nav-logo">Shaheen Abbas</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
@@ -1189,30 +1630,38 @@
 </section>
 
 <!-- ABOUT SKILLS SHOWCASE -->
-<section id="about-skills" style="background: var(--bg2); padding: 4rem 5%; border-top: 1px solid var(--border);">
-  <h3 style="font-size: 1.6rem; font-weight: 700; color: var(--white); margin-bottom: 2.5rem; text-align: center;">Skills & Technologies</h3>
-  <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 2.5rem;">
-    <span style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(99, 102, 241, 0.5); box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2); transition: all 0.3s;">HTML/CSS</span>
-    <span style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(251, 191, 36, 0.5); box-shadow: 0 4px 15px rgba(251, 191, 36, 0.2); transition: all 0.3s;">JavaScript</span>
-    <span style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(6, 182, 212, 0.5); box-shadow: 0 4px 15px rgba(6, 182, 212, 0.2); transition: all 0.3s;">React</span>
-    <span style="background: linear-gradient(135deg, #68a063 0%, #84cc16 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(104, 160, 99, 0.5); box-shadow: 0 4px 15px rgba(104, 160, 99, 0.2); transition: all 0.3s;">Node.js</span>
-    <span style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(59, 130, 246, 0.5); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2); transition: all 0.3s;">TypeScript</span>
-    <span style="background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(236, 72, 153, 0.5); box-shadow: 0 4px 15px rgba(236, 72, 153, 0.2); transition: all 0.3s;">Tailwind CSS</span>
-    <span style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(124, 58, 237, 0.5); box-shadow: 0 4px 15px rgba(124, 58, 237, 0.2); transition: all 0.3s;">PHP</span>
-    <span style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(249, 115, 22, 0.5); box-shadow: 0 4px 15px rgba(249, 115, 22, 0.2); transition: all 0.3s;">Laravel</span>
-    <span style="background: linear-gradient(135deg, #000000 0%, #1f2937 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(0, 0, 0, 0.5); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); transition: all 0.3s;">JSON</span>
-    <span style="background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(20, 184, 166, 0.5); box-shadow: 0 4px 15px rgba(20, 184, 166, 0.2); transition: all 0.3s;">SEO</span>
-    <span style="background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(168, 85, 247, 0.5); box-shadow: 0 4px 15px rgba(168, 85, 247, 0.2); transition: all 0.3s;">C#</span>
-    <span style="background: linear-gradient(135deg, #ea4335 0%, #c5221f 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(234, 67, 53, 0.5); box-shadow: 0 4px 15px rgba(234, 67, 53, 0.2); transition: all 0.3s;">Java</span>
-    <span style="background: linear-gradient(135deg, #3776ab 0%, #306998 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(55, 118, 171, 0.5); box-shadow: 0 4px 15px rgba(55, 118, 171, 0.2); transition: all 0.3s;">Python</span>
-    <span style="background: linear-gradient(135deg, #336791 0%, #2d5a7b 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(51, 103, 145, 0.5); box-shadow: 0 4px 15px rgba(51, 103, 145, 0.2); transition: all 0.3s;">SQL</span>
-    <span style="background: linear-gradient(135deg, #f34f29 0%, #c1272d 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(243, 79, 41, 0.5); box-shadow: 0 4px 15px rgba(243, 79, 41, 0.2); transition: all 0.3s;">Git</span>
-    <span style="background: linear-gradient(135deg, #764abc 0%, #6a4fa8 100%); color: white; padding: 0.7rem 1.4rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(118, 74, 188, 0.5); box-shadow: 0 4px 15px rgba(118, 74, 188, 0.2); transition: all 0.3s;">UI/UX</span>
-  </div>
-  <div style="display: flex; justify-content: center;">
-    <a href="cv/Shaheen_Abbas_CV.docx" download="Shaheen_Abbas_CV.docx" class="btn-primary" style="justify-content: center; gap: 0.7rem;">
+<section id="about-skills">
+  <div class="skills-showcase">
+    <div class="skills-showcase-heading">
+      <div>
+        <div class="section-label">Tools I Use</div>
+        <h3>Skills & Technologies</h3>
+      </div>
+      <p>A practical toolkit for building polished interfaces, scalable systems, and useful digital products.</p>
+    </div>
+    <div class="skills-showcase-grid">
+      <div class="skill-tile"><span class="skill-tile-index">01 / FRONTEND</span><span class="skill-tile-name">HTML / CSS</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">02 / FRONTEND</span><span class="skill-tile-name">JavaScript</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">03 / FRONTEND</span><span class="skill-tile-name">React</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">04 / BACKEND</span><span class="skill-tile-name">Node.js</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">05 / FRONTEND</span><span class="skill-tile-name">TypeScript</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">06 / FRONTEND</span><span class="skill-tile-name">Tailwind CSS</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">07 / BACKEND</span><span class="skill-tile-name">PHP</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">08 / BACKEND</span><span class="skill-tile-name">Laravel</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">09 / DATA</span><span class="skill-tile-name">JSON</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">10 / GROWTH</span><span class="skill-tile-name">SEO</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">11 / LANGUAGES</span><span class="skill-tile-name">C#</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">12 / LANGUAGES</span><span class="skill-tile-name">Java</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">13 / AI / ML</span><span class="skill-tile-name">Python</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">14 / DATA</span><span class="skill-tile-name">SQL</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">15 / WORKFLOW</span><span class="skill-tile-name">Git</span></div>
+      <div class="skill-tile"><span class="skill-tile-index">16 / DESIGN</span><span class="skill-tile-name">UI / UX</span></div>
+    </div>
+    <div class="skills-showcase-action">
+      <a href="cv/Shaheen_Abbas_CV.docx" download="Shaheen_Abbas_CV.docx" class="btn-primary">
       <span>⬇</span> Download CV
-    </a>
+      </a>
+    </div>
   </div>
 </section>
 <section id="skills">
@@ -1298,7 +1747,7 @@
       <div class="project-header">
         <span class="project-icon">🤖</span>
         <div class="project-links">
-          <a href="#" class="project-link" title="Live Demo">↗</a>
+          <a href="https://robonexus.great-site.net/" class="project-link" title="Live Demo" target="_blank" rel="noopener noreferrer">↗</a>
           <a href="#" class="project-link" title="GitHub">&lt;/&gt;</a>
         </div>
       </div>
@@ -1532,32 +1981,32 @@
       <h3>Open to freelance projects</h3>
       <p>Whether you need a full e-commerce store, a business website, a custom web app, or an ML dashboard — I deliver clean, fast, and scalable solutions. Let's talk about your project.</p>
       <div class="contact-links">
-        <a href="mailto:shaheen.abbas@email.com" class="contact-link">
+        <a href="mailto:shaheenrajpoot43@gmail.com" class="contact-link">
           <div class="contact-link-icon">📧</div>
           <div class="contact-link-text">
             <span class="contact-link-label">Email</span>
-            <span class="contact-link-val">shaheen.abbas@email.com</span>
+            <span class="contact-link-val">shaheenrajpoot43@gmail.com</span>
           </div>
         </a>
-        <a href="https://github.com/" class="contact-link" target="_blank">
+        <a href="https://wa.me/923166567658" class="contact-link" target="_blank" rel="noopener noreferrer">
+          <div class="contact-link-icon">💬</div>
+          <div class="contact-link-text">
+            <span class="contact-link-label">WhatsApp</span>
+            <span class="contact-link-val">+92 316 6567658</span>
+          </div>
+        </a>
+        <a href="https://github.com/Shaheenabbas001" class="contact-link" target="_blank" rel="noopener noreferrer">
           <div class="contact-link-icon">💻</div>
           <div class="contact-link-text">
             <span class="contact-link-label">GitHub</span>
-            <span class="contact-link-val">github.com/shaheenabbas</span>
+            <span class="contact-link-val">github.com/Shaheenabbas001</span>
           </div>
         </a>
-        <a href="https://linkedin.com/" class="contact-link" target="_blank">
-          <div class="contact-link-icon">💼</div>
-          <div class="contact-link-text">
-            <span class="contact-link-label">LinkedIn</span>
-            <span class="contact-link-val">linkedin.com/in/shaheenabbas</span>
-          </div>
-        </a>
-        <a href="https://fiverr.com/" class="contact-link" target="_blank">
+        <a href="https://www.fiverr.com/shaheenrajpoot4" class="contact-link" target="_blank" rel="noopener noreferrer">
           <div class="contact-link-icon">🟢</div>
           <div class="contact-link-text">
             <span class="contact-link-label">Fiverr</span>
-            <span class="contact-link-val">fiverr.com/shaheenabbas</span>
+            <span class="contact-link-val">fiverr.com/shaheenrajpoot4</span>
           </div>
         </a>
       </div>
@@ -1591,24 +2040,34 @@
         <textarea placeholder="Tell me about your project, timeline, and budget..." id="f-msg"></textarea>
       </div>
       <button class="btn-primary form-submit" onclick="submitForm()">Send Message →</button>
-      <div class="form-success" id="form-success">✅ Message sent! I'll get back to you within 24 hours.</div>
+      <div class="form-success" id="form-success">Message ready! WhatsApp is opening now.</div>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-mono">
-    <span>&lt;</span>Shaheen Abbas<span>/&gt;</span> · Built with ❤️ in Islamabad
+  <div>
+    <div class="footer-brand">Shaheen Abbas</div>
+    <p class="footer-tagline">Full-stack developer creating thoughtful, reliable digital experiences.</p>
   </div>
-  <div class="footer-links">
-    <a href="#home">Top</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+  <div>
+    <div class="footer-heading">Explore</div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
   </div>
-  <div class="footer-mono" style="font-size:0.72rem;">
-    © 2024 · <span>MERN Stack Developer</span>
+  <div>
+    <div class="footer-heading">Connect</div>
+    <div class="footer-contact">
+      <a href="mailto:shaheenrajpoot43@gmail.com">shaheenrajpoot43@gmail.com</a>
+      <a href="https://wa.me/923166567658" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="https://github.com/Shaheenabbas001" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
   </div>
+  <div class="footer-bottom">© 2026 Shaheen Abbas · Islamabad, Pakistan</div>
 </footer>
 
 <!-- PROJECT MODALS -->
@@ -1660,7 +2119,7 @@
       </div>
 
       <div class="modal-links">
-        <a href="#" class="modal-link-btn">↗ View Live</a>
+        <a href="https://robonexus.great-site.net/" class="modal-link-btn" target="_blank" rel="noopener noreferrer">↗ View Live</a>
         <a href="#" class="modal-link-btn">&lt;/&gt; GitHub</a>
       </div>
     </div>
@@ -1959,8 +2418,20 @@ function toggleNav() {
 function submitForm() {
   const name = document.getElementById('f-name').value;
   const email = document.getElementById('f-email').value;
+  const type = document.getElementById('f-type').value;
   const msg = document.getElementById('f-msg').value;
   if (!name || !email || !msg) { alert('Please fill all required fields.'); return; }
+
+  const whatsappMessage = [
+    'Hello Shaheen, I would like to discuss a project.',
+    '',
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Project Type: ${type || 'Not specified'}`,
+    `Project Details: ${msg}`
+  ].join('\n');
+
+  window.open(`https://wa.me/923166567658?text=${encodeURIComponent(whatsappMessage)}`, '_blank', 'noopener,noreferrer');
   document.getElementById('form-success').style.display = 'block';
   setTimeout(() => document.getElementById('form-success').style.display = 'none', 5000);
 }
